@@ -39,7 +39,6 @@ export default function Workpage() {
 
     function handleAddFunction(expression: string, parsedExpression: Expression) {
         addFunction(expression, parsedExpression)
-        // Auto-follow the newly added function in Function Analysis.
         setSelectedAnalysisId(null)
     }
 
@@ -58,7 +57,6 @@ export default function Workpage() {
             </div>
 
             <main className={style['workpage__main']}>
-                {/* Вступний заголовок для мобільної та планшетної версії */}
                 <section className={style['workpage__intro']}>
                     <h1 className={style['workpage__intro-title']}>Graphs + Analysis</h1>
                     <p className={style['workpage__intro-subtitle']}>
@@ -66,7 +64,6 @@ export default function Workpage() {
                     </p>
                 </section>
 
-                {/* На великих екранах графік займає весь простір під хедером, а панелі й клавіатура поверх нього */}
                 <div className={style['workpage__workspace']}>
                     <div className={style['workpage__graph']}>
                         <Graph
@@ -80,8 +77,6 @@ export default function Workpage() {
                         className={`${style['workpage__functions']} ${
                             !functionsOpen ? style['workpage__functions--hidden'] : ''
                         }`}
-                        aria-hidden={!functionsOpen}
-                        inert={!functionsOpen}
                     >
                         <Functions
                             functions={functions}
@@ -123,8 +118,6 @@ export default function Workpage() {
                         className={`${style['workpage__analysis']} ${
                             !analysisOpen ? style['workpage__analysis--hidden'] : ''
                         }`}
-                        aria-hidden={!analysisOpen}
-                        inert={!analysisOpen}
                     >
                         <FunctionAnalysis
                             functions={functions}
