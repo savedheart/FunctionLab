@@ -27,7 +27,6 @@ export function useFunctionPlots(boardRef: RefObject<JXG.Board | null>, plots: r
         })
 
         return () => {
-            // freeBoard removes the curves and deletes the renderer.
             if (board.renderer) {
                 board.removeObject(curveIds)
             }
