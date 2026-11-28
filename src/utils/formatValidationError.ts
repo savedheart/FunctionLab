@@ -1,4 +1,4 @@
-import { isFunctionName, mathFunctions } from '../constants/mathFunctions.ts'
+import { mathFunctions } from '../constants/mathFunctions.ts'
 import type { ValidationFailure } from './validateExpression.ts'
 
 const FUNCTION_ALIASES: Readonly<Record<string, string>> = {
@@ -123,31 +123,19 @@ export function formatValidationError(failure: ValidationFailure, source: string
             if (identMatch) {
                 const ident = identMatch[1]
                 const lower = ident.toLowerCase()
-                if (ident === paramName || ident === 'pi' || ident === 'e') {
-                    return `Missing "*" operator — write ${ident}*(…) for multiplication.`
-                }
                 if (Object.hasOwn(FUNCTION_ALIASES, lower)) {
                     return `Unknown function "${ident}" — use ${FUNCTION_ALIASES[lower]}(${paramName}) instead.`
                 }
                 return `Unknown function "${ident}(…)". Try sin, cos, tan, cot, sqrt, ln, log, or abs.`
             }
-            return `Missing "*" before "(" — write explicit multiplication, e.g. 2*(${paramName} + 1).`
+            return `Missing "*" before "(" — write explicit multiplication, e.g. (1 + ${paramName})*(${paramName} - 1).`
         }
 
         if (/\d$/.test(before) && /^\d/.test(after)) {
             return `Missing operator between numbers at position ${pos}.`
         }
 
-        const numBefore = /(\d+(?:\.\d+)?)$/.exec(before)
-        const wordAfter = /^([a-zA-Z_][a-zA-Z_0-9]*)/.exec(after)
-        if (numBefore && wordAfter) {
-            const num = numBefore[1]
-            const word = wordAfter[1]
-            const suffix = isFunctionName(word.toLowerCase()) ? `(${paramName})` : ''
-            return `Missing "*" operator — write ${num}*${word}${suffix} instead of ${num}${word}${suffix}.`
-        }
-
-        return `Missing "*" operator at position ${pos} — write explicit multiplication (e.g. 2*${paramName}).`
+        return `Missing "*" operator at position ${pos} — write explicit multiplication (e.g. (1 + ${paramName})*${paramName}).`
     }
 
     const unknownIdent = /^Unknown identifier "([^"]+)"/.exec(failure.error)

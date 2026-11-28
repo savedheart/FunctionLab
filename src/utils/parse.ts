@@ -2,6 +2,7 @@ import { tokenize } from './tokenize.ts'
 import type { Token } from '../types/Token.ts'
 import type { BinaryOperator, Operator } from '../types/Operator.ts'
 import type { Expression } from '../types/Expression.ts'
+import { mathConstants } from '../constants/mathConstants.ts'
 
 export class ParseError extends Error {
     readonly position: number
@@ -32,7 +33,30 @@ export function parse(source: string): Expression {
     return parseTokens(tokenize(source), source.length)
 }
 
-export function parseTokens(tokens: readonly Token[], sourceLength: number): Expression {
+export function parseTokens(inputTokens: readonly Token[], sourceLength: number): Expression {
+    const tokens: Token[] = []
+
+    for (const token of inputTokens) {
+        const previous = tokens.at(-1)
+
+        const isNumberProduct =
+            previous?.type === 'number' &&
+            (token.type === 'identifier' ||
+                token.type === 'function' ||
+                token.type === 'leftParen')
+
+        const isVariableOrConstantProduct =
+            token.type === 'leftParen' &&
+            previous?.type === 'identifier' &&
+            (previous.value === 'x' || Object.hasOwn(mathConstants, previous.value))
+
+        if (isNumberProduct || isVariableOrConstantProduct) {
+            tokens.push({ type: 'operator', value: '*', position: token.position })
+        }
+
+        tokens.push(token)
+    }
+
     let index = 0
 
     function peek(): Token | undefined {
