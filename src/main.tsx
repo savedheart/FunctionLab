@@ -1,5 +1,5 @@
 import { createRoot } from 'react-dom/client'
-import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom'
+import { createHashRouter, Navigate, RouterProvider } from 'react-router-dom'
 
 import Homepage from './pages/homepage'
 import Workpage from './pages/workpage.tsx'
@@ -7,7 +7,7 @@ import Page404 from './pages/Page404'
 
 import './styles/global.css'
 
-const router = createBrowserRouter([
+const router = createHashRouter([
     {
         path: '/',
         element: <Navigate to='/homepage' replace />,
