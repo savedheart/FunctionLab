@@ -17,30 +17,40 @@
 
 ## 2. Архітектура застосунку
 
-Застосунок побудований як **чистий клієнтський SPA** з чітким розділенням на три шари:
+Застосунок побудований як чистий клієнтський SPA з чітким розділенням на три шари:
 1. **UI-шар (`src/pages/`, `src/components/`)** — відповідає лише за відображення та події користувача.
 2. **Шар стану (`src/hooks/`)** — кастомні React-хуки інкапсулюють логіку списку функцій, вводу, налаштувань графіка, рендерингу `JSXGraph`, аналізу та адаптивного повноекранного режиму.
 3. **Математичний рушій (`src/utils/`, `src/constants/`, `src/types/`)** — чисті, незалежні від React TypeScript-функції, які легко тестувати ізольовано в Node.js.
 
 ```mermaid
 flowchart TD
-    UI["UI-компоненти (Workpage, Functions, Keypad, FunctionAnalysis, Graph)"]
-    Hooks["Кастомні хуки (useFunctions, useExpressionInput, useGraphSettings, useVisiblePlots, useFunctionAnalysis)"]
-    Val["Валідація та форматування помилок (validateExpression, formatValidationError)"]
-    Tok["Токенізатор (tokenize.ts)"]
-    Parse["Pratt-парсер + неявне множення (parse.ts)"]
-    Eval["Обчислювач AST (evaluate.ts)"]
-    Ana["Аналізатор (analyzeFunction.ts, extendedAnalysis.ts, detectPeriod.ts, findDomainBreaks.ts)"]
-    JXG["JSXGraph Board (useGraphBoard, useFunctionPlots)"]
+    subgraph UI["UI-шар (src/pages, src/components)"]
+        Input["Ввід формули (Functions + Keypad)"]
+        Canvas["Полотно графіка (Graph)"]
+        Panel["Панель аналізу (FunctionAnalysis)"]
+    end
 
-    UI --> Hooks
-    Hooks --> Val
-    Val --> Tok --> Parse
-    Parse --> Eval
-    Hooks --> Ana
-    Ana --> Eval
-    Hooks --> JXG
-    JXG --> Eval
+    subgraph State["Шар стану (src/hooks)"]
+        Store["Список функцій із AST (useFunctions)"]
+        Plots["Підготовка кривих (useVisiblePlots, useFunctionPlots)"]
+        AnaHook["Хук аналізу (useFunctionAnalysis)"]
+    end
+
+    subgraph Engine["Математичний рушій (src/utils)"]
+        Parse["Токенізація → Валідація → Pratt-парсер"]
+        Eval["Обчислювач AST (evaluate.ts)"]
+        Analyze["Чисельний аналіз (analyzeFunction, extendedAnalysis)"]
+    end
+
+    Input -->|"рядок формули"| Parse
+    Parse -->|"AST (Expression)"| Store
+    Store --> Plots
+    Store --> AnaHook
+    Plots -->|"обчислення (x) => y"| Eval
+    Plots -->|"рендеринг JSXGraph"| Canvas
+    AnaHook --> Analyze
+    Analyze -->|"вибірка значень"| Eval
+    Analyze -->|"результати аналізу"| Panel
 ```
 
 ---
