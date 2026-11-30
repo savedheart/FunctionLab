@@ -11,9 +11,9 @@
 
 | Ресурс | Посилання |
 |---|---|
-| **Робочий сайт (Live Demo)** | https://savedheart.github.io/FunctionLab/ |
+| **Робочий сайт** | https://savedheart.github.io/FunctionLab/ |
 | **Репозиторій з кодом** | https://github.com/savedheart/FunctionLab |
-| **Короткий огляд (презентація / відео)** | `[TODO: вставити посилання на презентацію / відео на Google Drive]` |
+| **Короткий відео огляд** | https://youtu.be/eqOjNYHspqo?si=zjgWqFK9KrRhf4dU |
 | **Дошка задач** | https://github.com/orgs/RCSS-DataLab/projects/8/views/2?sliceBy%5Bvalue%5D=2.+Graphing+Calculator |
 | **README** | [README.md](../README.md) |
 | **Опис продукту** | [docs/PRODUCT.md](./PRODUCT.md) |
